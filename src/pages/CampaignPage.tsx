@@ -39,6 +39,7 @@ export function CampaignPage({ slug }: { slug: string }) {
           />
         )}
         {campaign && (
+          <>
           <div className="animate-rise space-y-6">
             <CampaignHero campaign={campaign} />
 
@@ -83,36 +84,37 @@ export function CampaignPage({ slug }: { slug: string }) {
               <Notice tone="warn">{campaign.status === 'closed' ? 'انتهت هذه المبادرة.' : 'التسجيل في هذه المبادرة متوقف حاليًا.'}</Notice>
             )}
 
-            <div className="fixed inset-x-0 bottom-0 z-30 border-t border-navy-100 bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:static sm:border-0 sm:bg-transparent sm:p-0">
-              <div className="mx-auto flex max-w-3xl flex-col gap-2 sm:flex-row">
-                {saved ? (
-                  <Link
-                    to={`/c/${slug}/journey`}
-                    className="inline-flex h-14 flex-1 items-center justify-center gap-2 rounded-2xl bg-turq-600 text-lg font-bold text-white shadow-lg shadow-turq-700/20 hover:bg-turq-700"
-                  >
-                    تابعي رحلتك{saved.name ? ` يا ${saved.name.split(' ')[0]}` : ''}
-                    <Icon name="arrow-left" />
-                  </Link>
-                ) : campaign.registration_open ? (
-                  <Link
-                    to={`/c/${slug}/register`}
-                    className="inline-flex h-14 flex-1 items-center justify-center gap-2 rounded-2xl bg-turq-600 text-lg font-bold text-white shadow-lg shadow-turq-700/20 hover:bg-turq-700"
-                  >
-                    ابدئي المشاركة
-                    <Icon name="arrow-left" />
-                  </Link>
-                ) : null}
-                {!saved && (
-                  <Link
-                    to={`/c/${slug}/register?resume=1`}
-                    className="inline-flex h-12 items-center justify-center rounded-2xl px-4 text-sm font-semibold text-navy-800 hover:bg-navy-100"
-                  >
-                    لديّ رمز متابعة
-                  </Link>
-                )}
-              </div>
+          </div>
+          <div className="fixed inset-x-0 bottom-0 z-30 border-t border-navy-100 bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:static sm:mt-6 sm:border-0 sm:bg-transparent sm:p-0">
+            <div className="mx-auto flex max-w-3xl flex-col gap-2 sm:flex-row">
+              {saved ? (
+                <Link
+                  to={`/c/${slug}/journey`}
+                  className="inline-flex h-14 items-center sm:flex-1 justify-center gap-2 rounded-2xl bg-turq-600 text-lg font-bold text-white shadow-lg shadow-turq-700/20 hover:bg-turq-700"
+                >
+                  تابعي رحلتك{saved.name ? ` يا ${saved.name.split(' ')[0]}` : ''}
+                  <Icon name="arrow-left" />
+                </Link>
+              ) : campaign.registration_open ? (
+                <Link
+                  to={`/c/${slug}/register`}
+                  className="inline-flex h-14 items-center sm:flex-1 justify-center gap-2 rounded-2xl bg-turq-600 text-lg font-bold text-white shadow-lg shadow-turq-700/20 hover:bg-turq-700"
+                >
+                  ابدئي المشاركة
+                  <Icon name="arrow-left" />
+                </Link>
+              ) : null}
+              {!saved && (
+                <Link
+                  to={`/c/${slug}/register?resume=1`}
+                  className="inline-flex h-12 items-center justify-center rounded-2xl px-4 text-sm font-semibold text-navy-800 hover:bg-navy-100"
+                >
+                  لديّ رمز متابعة
+                </Link>
+              )}
             </div>
           </div>
+          </>
         )}
       </main>
       <PublicFooter />

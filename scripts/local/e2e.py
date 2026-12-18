@@ -168,6 +168,13 @@ with sync_playwright() as pw:
         expect(page.get_by_text("متوسطة وثانوية المنهل – مدارس المنهل الأهلية").first).to_be_visible()
         expect(page.get_by_role("heading", name="خطوات المشاركة")).to_be_visible()
         expect(page.get_by_text("شهادة إلكترونية").first).to_be_visible()
+        page.wait_for_timeout(600)
+        page.mouse.wheel(0, 600)
+        page.wait_for_timeout(200)
+        cta = page.get_by_role("link", name=re.compile("ابدئي المشاركة"))
+        geo = cta.evaluate("el => { const bar = el.closest('.fixed').getBoundingClientRect(); const b = el.getBoundingClientRect(); return {barBottom: bar.bottom, vh: innerHeight, h: b.height}; }")
+        assert abs(geo["barBottom"] - geo["vh"]) <= 1, f"bar not pinned to the bottom: {geo}"
+        assert geo["h"] >= 48, f"CTA too short to tap: {geo}"
         shot(page, "02-campaign-iphone", True)
         return no_overflow(page)
     check("Initiative page shows official identity, features and steps", t_campaign)
