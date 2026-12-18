@@ -1,0 +1,38 @@
+# Netlify — production builds from branch "main"; every pull request gets a Deploy Preview.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # PUBLIC values by design (they are shipped inside every browser bundle anyway).
+  # Data is protected by RLS + server functions, not by hiding these.
+  # Never put the service_role key, sb_secret_ keys or the database password here.
+  VITE_SUPABASE_URL = "https://cpiioyjtqbzrzjxourkv.supabase.co"
+  VITE_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_y44j243SeF8V4rgXSPFEjA_saaLSfey"
+
+# Direct links (/c/rihlat-aldad, /admin, …) are handled by the single-page app.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cpiioyjtqbzrzjxourkv.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Strict-Transport-Security = "max-age=31536000"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
