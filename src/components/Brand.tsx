@@ -2,17 +2,28 @@ import { useState } from 'react';
 import { Link } from '../lib/router';
 
 export const SCHOOL = {
-  name: 'متوسطة وثانوية المنهل – مدارس المنهل الأهلية',
+  name: 'متوسطة وثانوية المنهل',
   department: 'النشاط الطلابي',
-  organizer: 'أ. شيهانة',
+  organizer: 'أ. شهانة زميع',
+  departmentHead: 'أ. نورة الصويلح',
+  /** issuing body printed on completion certificates */
+  certificateIssuer: 'متوسطة وثانوية المنهل – القسم المتوسط والثانوي',
+  /** main title of the site */
+  siteTitle: 'اليوم العالمي للغة العربية',
   platform: 'Al Manhal Interactive',
 };
+
+/** Name of the games section (the journey), e.g. «رحلة الضاد»; falls back to the initiative title. */
+export function gamesTitle(c: { title: string; theme?: Record<string, unknown> | null }): string {
+  const g = c.theme?.games_title;
+  return typeof g === 'string' && g.trim() ? g.trim() : c.title;
+}
 
 /** The original Al Manhal Schools logo, unchanged. Falls back to the school name if the file is missing. */
 export function SchoolLogo({ className = 'h-16' }: { className?: string }) {
   const [failed, setFailed] = useState(false);
   if (failed) {
-    return <span className="text-center text-sm font-bold text-navy-900">مدارس المنهل الأهلية — {SCHOOL.department}</span>;
+    return <span className="text-center text-sm font-bold text-navy-900">{SCHOOL.name} — {SCHOOL.department}</span>;
   }
   return (
     <img
@@ -48,8 +59,12 @@ export function PublicFooter() {
     <footer className="no-print mt-12 border-t border-navy-100 bg-white">
       <div className="mx-auto max-w-5xl space-y-1 px-4 py-6 text-center text-sm text-navy-700">
         <p className="font-semibold text-navy-900">{SCHOOL.name}</p>
+        <p>{SCHOOL.department}</p>
         <p>
-          {SCHOOL.department} · رائدة النشاط: {SCHOOL.organizer}
+          <span className="font-semibold text-navy-900">مديرة القسم:</span> {SCHOOL.departmentHead}
+        </p>
+        <p>
+          <span className="font-semibold text-navy-900">رائدة النشاط:</span> {SCHOOL.organizer}
         </p>
       </div>
     </footer>

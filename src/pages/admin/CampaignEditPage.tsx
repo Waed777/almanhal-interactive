@@ -37,7 +37,7 @@ const empty: Form = {
   tagline: '',
   description: '',
   occasion: '',
-  organizer_name: 'أ. شيهانة',
+  organizer_name: 'أ. شهانة زميع',
   starts_at: '',
   ends_at: '',
   status: 'draft',

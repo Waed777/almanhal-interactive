@@ -1,5 +1,6 @@
 import type { Certificate } from './types';
 import { formatDate } from './format';
+import { SCHOOL } from '../components/Brand';
 
 const W = 1600;
 const H = 1131;
@@ -92,7 +93,8 @@ export async function renderCertificate(c: Certificate): Promise<HTMLCanvasEleme
 
   ctx.fillStyle = MUTED;
   ctx.font = `400 32px ${SANS}`;
-  for (const line of [`تشهد ${c.school_name}`, `ممثَّلةً في ${c.department} بأنّ الطالبة`]) {
+  // issued officially by the school (middle and secondary section)
+  for (const line of [`تشهد ${SCHOOL.certificateIssuer}`, 'بأنّ الطالبة']) {
     for (const part of wrap(ctx, line, W - 300)) {
       ctx.fillText(part, W / 2, y);
       y += 46;
@@ -112,7 +114,10 @@ export async function renderCertificate(c: Certificate): Promise<HTMLCanvasEleme
 
   ctx.fillStyle = NAVY;
   ctx.font = `600 36px ${SANS}`;
-  const body = `قد أتمّت مبادرة «${c.campaign_title}»${c.occasion ? ` ${c.occasion}` : ''}`;
+  const games = c.games_title && c.games_title !== c.campaign_title ? c.games_title : null;
+  const body = games
+    ? `قد أتمّت ألعاب «${games}» ضمن فعاليات ${c.campaign_title}`
+    : `قد أتمّت مبادرة «${c.campaign_title}»${c.occasion ? ` ${c.occasion}` : ''}`;
   for (const line of wrap(ctx, body, W - 300)) {
     ctx.fillText(line, W / 2, y);
     y += 52;
@@ -127,20 +132,22 @@ export async function renderCertificate(c: Certificate): Promise<HTMLCanvasEleme
   ctx.font = `600 34px ${SANS}`;
   ctx.fillText(`وحصلت على ${c.score} نقطة من ${c.max_score}`, W / 2, y);
 
-  // footer
+  // footer: date (right) and the issuing body (left); no personal signature
   const fy = H - 118;
   ctx.font = `400 26px ${SANS}`;
   ctx.fillStyle = MUTED;
   ctx.textAlign = 'right';
   ctx.fillText('التاريخ', W - 150, fy - 40);
   ctx.textAlign = 'left';
-  if (c.organizer_name) ctx.fillText('رائدة النشاط', 150, fy - 40);
+  ctx.fillText('جهة الإصدار', 150, fy - 40);
   ctx.fillStyle = NAVY;
   ctx.font = `600 30px ${SANS}`;
   ctx.textAlign = 'right';
   ctx.fillText(formatDate(c.completed_at), W - 150, fy);
   ctx.textAlign = 'left';
-  if (c.organizer_name) ctx.fillText(c.organizer_name, 150, fy);
+  const [issuerSchool, issuerSection] = SCHOOL.certificateIssuer.split(' – ');
+  ctx.fillText(issuerSchool, 150, fy);
+  if (issuerSection) ctx.fillText(issuerSection, 150, fy + 38);
 
   ctx.textAlign = 'center';
   ctx.font = `400 22px ${SANS}`;

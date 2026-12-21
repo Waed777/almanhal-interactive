@@ -62,7 +62,7 @@ begin
     r := r || jsonb_build_array(jsonb_build_object('test', 'anon can read grade list', 'pass', n = 6, 'detail', n::text));
 
     v := public.list_campaigns();
-    r := r || jsonb_build_array(jsonb_build_object('test', 'list_campaigns shows رحلة الضاد with 5/15/300',
+    r := r || jsonb_build_array(jsonb_build_object('test', 'list_campaigns shows the initiative with 5/15/300',
       'pass', exists (select 1 from jsonb_array_elements(v -> 'campaigns') e
                       where e ->> 'slug' = 'rihlat-aldad' and (e -> 'stats' ->> 'stations')::int = 5
                         and (e -> 'stats' ->> 'challenges')::int = 15 and (e -> 'stats' ->> 'total_points')::int = 300),
@@ -194,8 +194,8 @@ begin
       'pass', v -> 'certificate' ->> 'student_name' = 'نورة أحمد العتيبي'
               and (v -> 'certificate' ->> 'score')::int = 282
               and v -> 'certificate' ->> 'code' ~ '^AM-[A-Z2-9]{4}-[A-Z2-9]{4}$'
-              and v -> 'certificate' ->> 'organizer_name' = 'أ. شيهانة'
-              and v -> 'certificate' ->> 'school_name' = 'متوسطة وثانوية المنهل – مدارس المنهل الأهلية',
+              and v -> 'certificate' ->> 'campaign_title' = 'اليوم العالمي للغة العربية'
+              and v -> 'certificate' ->> 'school_name' = 'متوسطة وثانوية المنهل',
       'detail', (v -> 'certificate')::text));
     r := r || jsonb_build_array(jsonb_build_object('test', 'after answering, the correct answer and explanation are shown',
       'pass', (select bool_and(c -> 'answer' ? 'reveal' and c -> 'answer' ? 'explanation')

@@ -151,8 +151,16 @@ with sync_playwright() as pw:
 
     def t_home():
         page.goto(BASE + "/")
+        expect(page.get_by_role("heading", name="اليوم العالمي للغة العربية", level=1).first).to_be_visible()
         expect(page.get_by_role("heading", name="رحلة الضاد")).to_be_visible()
         expect(page.get_by_text("لغتي هويتي… وحروفي كنوزي").first).to_be_visible()
+        foot = page.locator("footer")
+        expect(foot.get_by_text("متوسطة وثانوية المنهل", exact=True)).to_be_visible()
+        expect(foot).to_contain_text("مديرة القسم: أ. نورة الصويلح")
+        expect(foot).to_contain_text("رائدة النشاط: أ. شهانة زميع")
+        assert page.title() == "اليوم العالمي للغة العربية | Al Manhal Interactive", page.title()
+        for old in ("شيهانة", "المنهل الأهلية"):
+            assert old not in page.content(), old
         expect(page.get_by_text("15 تحديًا").first).to_be_visible()
         expect(page.get_by_text("300 نقطة").first).to_be_visible()
         expect(page.get_by_alt_text("شعار مدارس المنهل — النشاط الطلابي")).to_be_visible()
@@ -164,8 +172,10 @@ with sync_playwright() as pw:
     def t_campaign():
         page.get_by_role("link", name=re.compile("ادخلي المبادرة")).click()
         page.wait_for_url(BASE + "/c/rihlat-aldad")
-        expect(page.get_by_text("رائدة النشاط: أ. شيهانة").first).to_be_visible()
-        expect(page.get_by_text("متوسطة وثانوية المنهل – مدارس المنهل الأهلية").first).to_be_visible()
+        expect(page.get_by_text("النشاط الطلابي · رائدة النشاط: أ. شهانة زميع").first).to_be_visible()
+        expect(page.get_by_role("heading", name="اليوم العالمي للغة العربية")).to_be_visible()
+        expect(page.get_by_text("ضمن رحلة الضاد").first).to_be_visible()
+        expect(page.locator("footer")).to_contain_text("مديرة القسم: أ. نورة الصويلح")
         expect(page.get_by_role("heading", name="خطوات المشاركة")).to_be_visible()
         expect(page.get_by_text("شهادة إلكترونية").first).to_be_visible()
         page.wait_for_timeout(600)
@@ -296,6 +306,8 @@ with sync_playwright() as pw:
         expect(img).to_be_visible(timeout=15000)
         nat = img.evaluate("i => [i.naturalWidth, i.naturalHeight]")
         assert nat == [1600, 1131], nat
+        img.screenshot(path=os.path.join(OUT, "12b-certificate.png"))
+        expect(page.locator("header").first).to_be_visible()
         shot(page, "12-result-iphone", True)
         db = sql("select score || '/' || status || '/' || (certificate_code is not null) from attempts where answered_count = 15")
         assert db == "282/completed/true", db

@@ -5,7 +5,7 @@ import { loadAttempt, forgetAttempt } from '../lib/session';
 import { Link, navigate } from '../lib/router';
 import type { AttemptState } from '../lib/types';
 import { renderCertificate, saveCertificate } from '../lib/certificate';
-import { PublicHeader, PublicFooter } from '../components/Brand';
+import { PublicHeader, PublicFooter, gamesTitle } from '../components/Brand';
 import { Button, ErrorState, LoadingState, Notice } from '../components/ui';
 import { Icon } from '../components/Icon';
 
@@ -72,7 +72,7 @@ export function ResultPage({ slug }: { slug: string }) {
   useEffect(() => {
     if (!state?.certificate) return;
     let alive = true;
-    renderCertificate(state.certificate)
+    renderCertificate({ ...state.certificate, games_title: gamesTitle(state.campaign) })
       .then((canvas) => {
         if (!alive) return;
         setCertCanvas(canvas);
@@ -129,7 +129,7 @@ export function ResultPage({ slug }: { slug: string }) {
       </div>
       <main className="mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 pb-10 pt-2">
         <section className="no-print animate-rise rounded-[2rem] bg-gradient-to-bl from-navy-900 via-navy-800 to-turq-700 p-6 text-center text-white sm:p-8">
-          <p className="text-sm font-semibold text-turq-200">{campaign.title}</p>
+          <p className="text-sm font-semibold text-turq-200">{gamesTitle(campaign)}</p>
           <h1 className="mt-1 text-3xl font-bold">
             {headline} يا {firstName}
           </h1>
@@ -167,7 +167,7 @@ export function ResultPage({ slug }: { slug: string }) {
               شهادتك الإلكترونية
             </h2>
             {certUrl ? (
-              <img src={certUrl} alt={`شهادة إتمام ${campaign.title} — ${student.full_name}`} className="w-full rounded-2xl shadow-lg ring-1 ring-navy-100" />
+              <img src={certUrl} alt={`شهادة إتمام ${gamesTitle(campaign)} — ${student.full_name}`} className="w-full rounded-2xl shadow-lg ring-1 ring-navy-100" />
             ) : (
               <LoadingState label="جارٍ رسم الشهادة…" />
             )}

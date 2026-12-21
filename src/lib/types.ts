@@ -115,6 +115,8 @@ export type Certificate = {
   school_name: string;
   department: string;
   organizer_name: string | null;
+  /** name of the games section, e.g. «رحلة الضاد» (added on the page, not stored on the certificate) */
+  games_title?: string;
   score: number;
   max_score: number;
   completed_at: string;

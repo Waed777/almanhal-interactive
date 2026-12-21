@@ -5,7 +5,7 @@ import { loadAttempt, forgetAttempt } from '../lib/session';
 import { Link, navigate } from '../lib/router';
 import type { AttemptState, ChallengeResponse, Station, SubmitResult } from '../lib/types';
 import { ChallengeCard, type Feedback } from '../challenges/ChallengeCard';
-import { SchoolLogo } from '../components/Brand';
+import { SchoolLogo, gamesTitle } from '../components/Brand';
 import { Button, ErrorState, LoadingState, Notice, OfflineBanner, ProgressBar } from '../components/ui';
 import { Icon } from '../components/Icon';
 import { useOnline } from '../lib/useOnline';
@@ -217,7 +217,7 @@ export function JourneyPage({ slug }: { slug: string }) {
             <div className="flex min-w-0 items-center gap-2">
               <SchoolLogo className="h-9" />
               <div className="min-w-0">
-                <p className="truncate font-display text-xl font-bold leading-none text-navy-900">{state.campaign.title}</p>
+                <p className="truncate font-display text-xl font-bold leading-none text-navy-900">{gamesTitle(state.campaign)}</p>
                 <p className="truncate text-xs text-navy-700">رحلة {firstName}</p>
               </div>
             </div>

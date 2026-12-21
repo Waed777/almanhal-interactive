@@ -2,7 +2,7 @@
   "name": "almanhal-interactive",
   "private": true,
   "version": "1.0.0",
-  "description": "رحلة الضاد | Al Manhal Interactive — منصة المبادرات التعليمية التفاعلية لمدارس المنهل الأهلية (النشاط الطلابي)",
+  "description": "رحلة الضاد | Al Manhal Interactive — منصة المبادرات التعليمية التفاعلية لمتوسطة وثانوية المنهل (النشاط الطلابي)",
   "type": "module",
   "engines": { "node": ">=20.19" },
   "scripts": {

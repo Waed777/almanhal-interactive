@@ -58,7 +58,7 @@
    select id, lower(email), 'الاسم', 'admin' from auth.users where lower(email) = lower('EMAIL@example.com')
    on conflict (user_id) do update set role = 'admin', is_active = true;
    ```
-3. بعدها تُضاف أ. شيهانة والمعلمات من لوحة الإدارة ← **الفريق**، ثم يُنشأ حساب كلٍّ منهن بالخطوة 1، فتُفعَّل الصلاحية تلقائيًا.
+3. بعدها تُضاف أ. نورة الصويلح وأ. شهانة زميع والمعلمات من لوحة الإدارة ← **الفريق**، ثم يُنشأ حساب كلٍّ منهن بالخطوة 1، فتُفعَّل الصلاحية تلقائيًا.
 4. (تقوية اختيارية) Authentication ← Sign In / Providers ← أوقفي «Allow new users to sign up». حتى دون ذلك، أي حساب غير مدعو لا يرى شيئًا.
 
 ### د. بعد النشر

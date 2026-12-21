@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { publicCall, ApiError } from '../lib/api';
 import { errorMessage } from '../lib/messages';
 import type { PublicCampaign } from '../lib/types';
-import { PublicHeader, PublicFooter, SCHOOL } from '../components/Brand';
+import { PublicHeader, PublicFooter, SCHOOL, gamesTitle } from '../components/Brand';
 import { CampaignHero } from '../components/CampaignHero';
 import { Chip, ErrorState, LoadingState } from '../components/ui';
 import { Icon } from '../components/Icon';
@@ -21,7 +21,7 @@ export function HomePage() {
   }, []);
 
   useEffect(() => {
-    document.title = 'رحلة الضاد | Al Manhal Interactive';
+    document.title = `${SCHOOL.siteTitle} | Al Manhal Interactive`;
     load();
   }, [load]);
 
@@ -34,9 +34,7 @@ export function HomePage() {
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-6 pt-4">
         <section className="mb-8 animate-rise text-center sm:mb-10">
           <p className="text-sm font-semibold text-turq-700">{SCHOOL.department}</p>
-          <h1 className="mt-1 text-3xl font-bold text-navy-900 sm:text-4xl" dir="ltr">
-            {SCHOOL.platform}
-          </h1>
+          <h1 className="mt-1 text-3xl font-bold text-navy-900 sm:text-4xl">{SCHOOL.siteTitle}</h1>
           <p className="mx-auto mt-3 max-w-xl leading-relaxed text-navy-700">
             منصة المبادرات والرحلات التعليمية التفاعلية في {SCHOOL.name}
           </p>
@@ -57,7 +55,7 @@ export function HomePage() {
             <div className="grid gap-5">
               {active.map((c) => (
                 <article key={c.slug} className="animate-rise">
-                  <CampaignHero campaign={c}>
+                  <CampaignHero campaign={{ ...c, title: gamesTitle(c), occasion: gamesTitle(c) === c.title ? c.occasion : null }}>
                     <div className="mt-5 flex flex-wrap gap-2">
                       <Chip icon="route">{c.stats.stations} محطات</Chip>
                       <Chip icon="target">{c.stats.challenges} تحديًا</Chip>
